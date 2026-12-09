@@ -1,0 +1,29 @@
+.cat { padding: clamp(56px, 7vw, 110px) var(--gut) clamp(64px, 8vw, 120px); }
+.cat__head { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; margin-bottom: clamp(22px, 2.6vw, 40px); }
+.cat__t, .feed__t, .mq__t { font-family: var(--serif); font-weight: 400; font-size: var(--t-big); letter-spacing: 0; line-height: 1.05; color: var(--fg); }
+.cat__n { font-size: 11px; letter-spacing: var(--label); text-transform: uppercase; }
+.grade { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(28px, 3.4vw, 56px) var(--col-gap); }
+.card { min-width: 0; }
+.card__media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--bg); }
+.card__fig { position: absolute; inset: 0; display: block; }
+.card__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; transition: opacity 0.6s var(--ease-out), filter 0.6s var(--ease-out); }
+.card__img--2 { opacity: 0; filter: blur(10px); }
+.card__quick { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; background: rgb(255 252 245 / 0.88); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 1px 0 var(--rule); font-size: 13px; transform: translateY(calc(100% + 2px)); transition: transform 0.55s var(--ease-out); }
+.card__sizes { display: flex; gap: 2px; }
+.card__sizes button { min-width: 32px; height: 28px; padding: 0 6px; border-radius: 2px; transition: background-color 0.2s, color 0.2s; }
+.card__sizes button:hover { background: var(--fg); color: var(--bg); }
+.card__sizes button.is-hit { animation: hit 0.5s var(--ease-out); }
+@keyframes hit { 0% { transform: scale(0.86); } 100% { transform: scale(1); } }
+@media (hover: hover) and (pointer: fine) {
+  .card__media:hover .card__img--1 { opacity: 0; filter: blur(10px); }
+  .card__media:hover .card__img--2 { opacity: 1; filter: blur(0); }
+  .card__media:hover .card__quick, .card__media:focus-within .card__quick { transform: translateY(0); }
+}
+.card__cap { display: flex; flex-direction: column; gap: 2px; padding-top: 14px; font-size: 14px; line-height: 1.35; }
+.card__name { font-family: var(--serif); font-size: 20px; line-height: 1.15; color: var(--fg); }
+.card__price { font-size: 12px; letter-spacing: 0.08em; }
+@media (max-width: 760px) {
+  .grade { grid-template-columns: repeat(2, 1fr); }
+  .card__quick { display: none; }
+  .card__cap { font-size: 13px; }
+}

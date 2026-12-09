@@ -1,0 +1,28 @@
+/* Manala: creme e chocolate, como a logo. Serifada elegante nos títulos, sans geométrica espaçada na interface. */
+@font-face { font-family: 'Jost'; src: url('../fonts/jost-300.woff2') format('woff2'); font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Jost'; src: url('../fonts/jost-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Jost'; src: url('../fonts/jost-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('../fonts/corm-300.woff2') format('woff2'); font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('../fonts/corm-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('../fonts/corm-400i.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('../fonts/corm-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+
+:root {
+  --bg: #fffcf5;      /* creme da logo */
+  --fg: #5c3118;      /* chocolate da logo */
+  --ink: #3b2414;     /* texto corrido, um pouco mais escuro */
+  --dim: #a08672;
+  --rule: #ecdfd0;
+  --soft: #f6eee3;
+  --wall: #3a2820;
+  --font: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+  --serif: 'Cormorant Garamond', 'Times New Roman', serif;
+  --gut: clamp(16px, 2.6vw, 40px);
+  --col-gap: clamp(10px, 1.5vw, 24px);
+  --nav-h: clamp(64px, 5.8vw, 84px);
+  --logo-h: clamp(22px, 2.1vw, 32px);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.32, 0, 0.67, 0);
+  --t-big: clamp(34px, 3.4vw, 52px);
+  --label: 0.2em;
+}
