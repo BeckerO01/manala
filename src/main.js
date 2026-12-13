@@ -11,7 +11,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { smoothScroll } from './motion/smooth.js';
 import { hero as makeHero } from './motion/hero.js';
-import { galeria, manifesto, editorial, cursor, cortina as makeCortina } from './motion/editorial.js';
+import { galeria, cursor, cortina as makeCortina } from './motion/editorial.js';
 import { feed } from './motion/feed.js';
 import { textos } from './motion/textos.js';
 import { scrubTexto } from './motion/scrubtexto.js';
@@ -37,8 +37,6 @@ function targetY(sel) {
 fonts.then(() => {
   const hero = makeHero({ reduced });
   galeria({ reduced });
-  manifesto({ reduced });
-  editorial({ reduced });
   cursor({ reduced });
   const lenis = reduced ? null : smoothScroll();
   const curtain = makeCortina({ reduced });

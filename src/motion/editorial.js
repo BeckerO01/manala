@@ -1,4 +1,4 @@
-// Efeitos da landing: galeria horizontal presa ao scroll, manifesto correndo dentro de uma cortina chocolate,
+// Efeitos da landing: galeria horizontal presa ao scroll, cursor próprio e a cortina das âncoras.
 // fotos editoriais com parallax e zoom, cursor próprio e a cortina das âncoras.
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -27,37 +27,7 @@ export function galeria({ reduced }) {
   ScrollTrigger.create({ trigger: sec, start: 'top 70%', onEnter: () => gsap.to(intro, { opacity: 1, y: 0, duration: 1.2, ease: EASE.out, stagger: 0.1 }), onLeaveBack: () => gsap.to(intro, { opacity: 0, y: 30, duration: 0.35, ease: EASE.in }) });
 }
 
-// Manifesto: a cortina chocolate sobe do pé enquanto a seção chega; as duas linhas correm em sentidos opostos.
-export function manifesto({ reduced }) {
-  const sec = document.querySelector('.manifesto');
-  if (!sec || reduced) return;
-  const box = sec.querySelector('.manifesto__in');
-  gsap.fromTo(box, { clipPath: 'inset(22% 6% 0% 6% round 0px)' }, {
-    clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none',
-    scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top 25%', scrub: true },
-  });
-  const [l1, l2] = sec.querySelectorAll('.mq span');
-  gsap.fromTo(l1, { xPercent: 0 }, { xPercent: -38, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true } });
-  gsap.fromTo(l2, { xPercent: -40 }, { xPercent: -2, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true } });
-}
-
-// Fotos editoriais: a imagem desce mais devagar que a moldura e sai de um zoom leve.
-export function editorial({ reduced }) {
-  if (reduced) return;
-  document.querySelectorAll('.ed').forEach((box, i) => {
-    const img = box.querySelector('img');
-    gsap.fromTo(img, { yPercent: -8, scale: 1.22 }, {
-      yPercent: 8, scale: 1.04, ease: 'none',
-      scrollTrigger: { trigger: box, start: 'top bottom', end: 'bottom top', scrub: true },
-    });
-    gsap.fromTo(box, { clipPath: 'inset(12% 0% 0% 0%)' }, {
-      clipPath: 'inset(0% 0% 0% 0%)', ease: 'none',
-      scrollTrigger: { trigger: box, start: 'top bottom', end: 'top 45%', scrub: true },
-    });
-  });
-}
-
-// Cursor: um ponto chocolate que segue o mouse; cresce com rótulo sobre as fotos e fica claro sobre o manifesto.
+// Cursor: um ponto chocolate que segue o mouse; cresce com rótulo sobre as fotos.
 export function cursor({ reduced }) {
   const el = document.querySelector('.cursor');
   if (!el || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
@@ -74,7 +44,7 @@ export function cursor({ reduced }) {
     const link = !big && t.closest('a, button');
     el.classList.toggle('is-big', !!big);
     el.classList.toggle('is-link', !!link);
-    el.classList.toggle('is-dark', !!t.closest('.manifesto, .cortina'));
+    el.classList.toggle('is-dark', !!t.closest('.cortina'));
     if (big) label.textContent = big.dataset.cursor;
   }, { passive: true });
   document.addEventListener('pointerleave', () => el.classList.remove('is-on'));
