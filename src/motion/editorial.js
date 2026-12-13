@@ -1,5 +1,5 @@
-// Efeitos da landing: galeria horizontal presa ao scroll, cursor próprio e a cortina das âncoras.
-// fotos editoriais com parallax e zoom, cursor próprio e a cortina das âncoras.
+// Efeitos da landing: galeria horizontal presa ao scroll e a cortina das âncoras.
+// fotos editoriais com parallax e zoom e a cortina das âncoras.
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { EASE } from './ease.js';
@@ -25,29 +25,6 @@ export function galeria({ reduced }) {
   const intro = sec.querySelectorAll('.hg__intro > *');
   gsap.set(intro, { opacity: 0, y: 30 });
   ScrollTrigger.create({ trigger: sec, start: 'top 70%', onEnter: () => gsap.to(intro, { opacity: 1, y: 0, duration: 1.2, ease: EASE.out, stagger: 0.1 }), onLeaveBack: () => gsap.to(intro, { opacity: 0, y: 30, duration: 0.35, ease: EASE.in }) });
-}
-
-// Cursor: um ponto chocolate que segue o mouse; cresce com rótulo sobre as fotos.
-export function cursor({ reduced }) {
-  const el = document.querySelector('.cursor');
-  if (!el || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  document.documentElement.classList.add('has-cursor');
-  const label = el.querySelector('.cursor__t');
-  const dur = reduced ? 0.01 : 0.35;
-  const xTo = gsap.quickTo(el, 'x', { duration: dur, ease: 'power3' });
-  const yTo = gsap.quickTo(el, 'y', { duration: dur, ease: 'power3' });
-  addEventListener('pointermove', (e) => {
-    xTo(e.clientX); yTo(e.clientY);
-    el.classList.add('is-on');
-    const t = e.target.closest ? e.target : e.target.parentElement;
-    const big = t.closest('[data-cursor]');
-    const link = !big && t.closest('a, button');
-    el.classList.toggle('is-big', !!big);
-    el.classList.toggle('is-link', !!link);
-    el.classList.toggle('is-dark', !!t.closest('.cortina'));
-    if (big) label.textContent = big.dataset.cursor;
-  }, { passive: true });
-  document.addEventListener('pointerleave', () => el.classList.remove('is-on'));
 }
 
 // Cortina das âncoras: o chocolate sobe e cobre a tela, a página pula e a cortina sai por cima.
