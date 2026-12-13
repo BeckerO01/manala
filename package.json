@@ -1,12 +1,10 @@
 {
-  "name": "manala-loja",
+  "name": "manala",
   "private": true,
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "predev": "node scripts/paginas.mjs",
     "dev": "vite",
-    "prebuild": "node scripts/paginas.mjs",
     "build": "vite build",
     "preview": "vite preview"
   },

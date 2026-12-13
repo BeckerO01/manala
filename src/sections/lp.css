@@ -1,0 +1,32 @@
+/* Landing page: quem é a Manala */
+.nav__cta { font-size: 11px; letter-spacing: var(--label); text-transform: uppercase; }
+.label { font-size: 11px; letter-spacing: var(--label); text-transform: uppercase; }
+
+.sobre { display: grid; grid-template-columns: 1fr 3fr; gap: var(--col-gap); padding: clamp(80px, 10vw, 160px) var(--gut) clamp(56px, 7vw, 110px); }
+.sec__k { padding-top: 0.9em; }
+.sobre__t { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3.9vw, 60px); line-height: 1.12; color: var(--fg); max-width: 20ch; }
+.sobre__t em { font-style: italic; }
+.sobre__txt { display: grid; grid-template-columns: 1fr 1fr; gap: var(--col-gap); margin-top: clamp(32px, 4vw, 64px); max-width: 760px; font-size: 15px; line-height: 1.6; }
+
+.valores { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--col-gap); margin: 0 var(--gut); padding: clamp(40px, 5vw, 72px) 0 clamp(72px, 9vw, 140px); border-top: 1px solid var(--rule); }
+.valor__n { display: block; font-size: 22px; color: var(--dim); margin-bottom: 18px; }
+.valor__t { font-family: var(--serif); font-weight: 400; font-size: clamp(24px, 2.2vw, 34px); line-height: 1.1; color: var(--fg); margin-bottom: 12px; }
+.valor p { max-width: 34ch; line-height: 1.6; }
+
+.colecao { padding: 0 var(--gut) clamp(72px, 9vw, 140px); }
+.looks { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--col-gap); }
+.look__img { aspect-ratio: 4 / 5; overflow: hidden; background: var(--bg); }
+.look__img img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; transition: transform 1.4s var(--ease-out); }
+.look:hover .look__img img { transform: scale(1.03); }
+.look figcaption { padding-top: 14px; font-family: var(--serif); font-size: 20px; color: var(--fg); }
+
+@media (max-width: 760px) {
+  .sobre { grid-template-columns: 1fr; gap: 18px; }
+  .sec__k { padding-top: 0; }
+  .sobre__txt { grid-template-columns: 1fr; gap: 14px; }
+  .valores { grid-template-columns: 1fr; gap: 36px; }
+  .looks { grid-template-columns: repeat(2, 1fr); row-gap: 28px; }
+  .look figcaption { font-size: 17px; }
+}
+.pill { white-space: nowrap; }
+@media (max-width: 760px) { .colecao .cat__head { flex-direction: column; gap: 6px; } }
