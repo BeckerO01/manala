@@ -1,5 +1,4 @@
 // Efeitos da landing: galeria horizontal presa ao scroll e a cortina das âncoras.
-// fotos editoriais com parallax e zoom e a cortina das âncoras.
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { EASE } from './ease.js';
@@ -33,9 +32,10 @@ export function cortina({ reduced }) {
   return (go) => {
     if (reduced || !el) { go(); return; }
     gsap.timeline()
-      .set(el, { yPercent: 100 })
+      .set(el, { y: 0, yPercent: 100, visibility: 'visible' })
       .to(el, { yPercent: 0, duration: 0.6, ease: 'power3.inOut' })
       .add(go)
-      .to(el, { yPercent: -100, duration: 0.7, ease: 'power3.inOut' }, '+=0.12');
+      .to(el, { yPercent: -100, duration: 0.7, ease: 'power3.inOut' }, '+=0.12')
+      .set(el, { visibility: 'hidden' });
   };
 }

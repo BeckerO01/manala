@@ -39,7 +39,7 @@
 .hg__endt { font-size: clamp(40px, 5vw, 84px); line-height: 1; color: var(--fg); white-space: nowrap; }
 
 /* ---------- Cortina das âncoras ---------- */
-.cortina { position: fixed; inset: 0; z-index: 280; background: var(--fg); transform: translateY(100%); pointer-events: none; }
+.cortina { position: fixed; inset: 0; z-index: 280; background: var(--fg); visibility: hidden; pointer-events: none; }
 
 
 @media (max-width: 760px) {
