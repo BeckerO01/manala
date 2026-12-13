@@ -11,7 +11,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { smoothScroll } from './motion/smooth.js';
 import { hero as makeHero } from './motion/hero.js';
-import { looks } from './motion/looks.js';
+import { galeria, manifesto, editorial, cursor, cortina as makeCortina } from './motion/editorial.js';
 import { feed } from './motion/feed.js';
 import { textos } from './motion/textos.js';
 import { scrubTexto } from './motion/scrubtexto.js';
@@ -35,9 +35,13 @@ function targetY(sel) {
 }
 
 fonts.then(() => {
-  const lenis = reduced ? null : smoothScroll();
   const hero = makeHero({ reduced });
-  looks({ reduced });
+  galeria({ reduced });
+  manifesto({ reduced });
+  editorial({ reduced });
+  cursor({ reduced });
+  const lenis = reduced ? null : smoothScroll();
+  const curtain = makeCortina({ reduced });
   feed({ reduced });
   textos({ reduced });
   scrubTexto({ reduced });
@@ -53,7 +57,9 @@ fonts.then(() => {
     const y = targetY(a.getAttribute('href'));
     if (y == null) return;
     e.preventDefault();
-    if (lenis) lenis.scrollTo(y, { duration: 1.6 }); else scrollTo(0, y);
+    const jump = () => { const yy = targetY(a.getAttribute('href')); if (lenis) lenis.scrollTo(yy, { immediate: true, force: true }); else scrollTo(0, yy); ScrollTrigger.update(); };
+    if (Math.abs(y - scrollY) < innerHeight * 1.2) { if (lenis) lenis.scrollTo(y, { duration: 1.4 }); else scrollTo(0, y); }
+    else curtain(jump);
     history.replaceState(null, '', a.getAttribute('href') === '#topo' ? location.pathname : a.getAttribute('href'));
   });
 
