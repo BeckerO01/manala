@@ -14,6 +14,7 @@ import { hero as makeHero } from './motion/hero.js';
 import { looks } from './motion/looks.js';
 import { feed } from './motion/feed.js';
 import { textos } from './motion/textos.js';
+import { scrubTexto } from './motion/scrubtexto.js';
 import { scrollbar } from './motion/scrollbar.js';
 import { nav } from './motion/nav.js';
 import { loader } from './motion/loader.js';
@@ -39,6 +40,7 @@ fonts.then(() => {
   looks({ reduced });
   feed({ reduced });
   textos({ reduced });
+  scrubTexto({ reduced });
   html.classList.add('motion-ready');
   requestAnimationFrame(() => requestAnimationFrame(() => html.classList.remove('is-booting')));
   scrollbar({ lenis });
