@@ -15,6 +15,7 @@
   --rule: #ecdfd0;
   --soft: #f6eee3;
   --wall: #3a2820;
+  --accent: #7a1f2b; /* vinho: cor de destaque em avaliação */
   --font: 'Jost', 'Helvetica Neue', Arial, sans-serif;
   --serif: 'Cormorant Garamond', 'Times New Roman', serif;
   --gut: clamp(16px, 2.6vw, 40px);

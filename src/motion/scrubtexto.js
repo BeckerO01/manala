@@ -1,4 +1,5 @@
-// Texto que acende junto com o scroll: cada palavra começa apagada e ganha a cor conforme a página rola.
+// Texto que se preenche junto com o scroll: as palavras começam num tom claro e ganham a cor final uma a uma,
+// como tinta correndo pela frase. Sem desfoque e sem deslocamento.
 import { gsap } from 'gsap';
 
 function wrapWords(node) {
@@ -23,9 +24,9 @@ export function scrubTexto({ reduced }) {
     if (reduced) return;
     wrapWords(el);
     const words = el.querySelectorAll('.w');
-    gsap.fromTo(words, { opacity: 0.14, y: '0.18em', filter: 'blur(4px)' }, {
-      opacity: 1, y: 0, filter: 'blur(0px)', ease: 'none', stagger: 0.12,
-      scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 38%', scrub: 0.6 },
-    });
+    const finals = [...words].map((w) => getComputedStyle(w).color);
+    gsap.set(words, { color: '#e4d6c6' });
+    const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 45%', scrub: true } });
+    words.forEach((w, i) => tl.to(w, { color: finals[i], duration: 1, ease: 'none' }, i * 0.5));
   });
 }
