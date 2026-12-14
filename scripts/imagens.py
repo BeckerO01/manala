@@ -16,7 +16,7 @@ import glob, os
 import numpy as np
 from PIL import Image
 
-PECAS = ['vestido-midi-linho-areia', 'blusa-trico-off-white', 'saia-longa-cetim-chocolate', 'calca-pantalona-caramelo']
+PECAS = ['blazer-alfaiataria-caramelo', 'camisa-seda-off-white', 'calca-alfaiataria-marinho', 'vestido-chemise-azul-claro']
 W, H = 1200, 1500
 for d in ('peca', 'grade', 'hero', 'feed'):
     os.makedirs(f'public/img/{d}', exist_ok=True)
